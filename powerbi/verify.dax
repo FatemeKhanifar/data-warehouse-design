@@ -1,0 +1,5 @@
+EVALUATE
+ROW (
+    "Orders", [Orders], "Units", [Units], "Net sales", [Net sales],
+    "Gross profit", [Gross profit], "Gross margin", [Gross margin]
+)
