@@ -8,7 +8,7 @@ A SQL Server star schema for retail performance. The source grain is one row per
 
 The order-line fact references date, customer, product and store dimensions. Customer segment, product details and store region are Type 1 attributes, so corrections can restate historical breakdowns. Order line amount is quantity × unit price − discount. Gross profit subtracts unit cost × quantity. Gross margin divides total gross profit by total net sales.
 
-The unique business-key index supports fact lookups during incremental loads. The date/store index includes additive report values for date and store queries. `dw.vMonthlySales` uses LAG for month-over-month change and returns a blank change across gaps. The separate [query example](sql/06_query_example.sql) enables SQL Server I/O and timing statistics for a bounded date range. Execution plans depend on data size and selectivity.
+The unique business-key index supports fact lookups during incremental loads. The date/store index includes additive report values for date and store queries. `dw.vMonthlySales` uses LAG for month-over-month change and returns a blank change across gaps. The [query example](sql/06_query_example.sql) enables SQL Server I/O and timing statistics for a bounded date range. On the 4,801-line fixture, it returned five store rows with six logical reads on `dw.Sale` and 10 ms elapsed in one measured execution. Plans and timings vary with data size, selectivity and cache state.
 
 ## Run and verify
 
@@ -26,7 +26,7 @@ SQL Server 2025 verified 4,801 order lines, 2,401 orders, 14,427 units, 853,277.
 
 ## Microsoft BI components
 
-SQL Server 2025 Express was available. A SQL Server Agent service entry was present and stopped. Express does not support Agent, so the reproducible run uses SQLCMD. No SSIS, standalone SSAS or SSRS service was found. The Power BI Desktop local tabular engine is separate from standalone SSAS, and the Report Server edition of Desktop is separate from a running report server.
+SQL Server 2025 Express and the SQL Server Import and Export Wizard executable were present. No SSIS service, SSIS package execution environment, standalone SSAS service or SSRS service was verified. The SQL Server Agent service entry was stopped, and Express does not support Agent scheduling. The reproducible workflow uses SQLCMD for staging, loading and validation. The Power BI report uses the Desktop tabular engine.
 
 ## Development history
 
@@ -38,4 +38,4 @@ This is a new portfolio implementation begun on 12 December 2026 with AI assista
 
 Open [RetailWarehouse.pbip](powerbi/RetailWarehouse.pbip) in standard Power BI Desktop and refresh. The model embeds an extract of the verified synthetic order-line fact view for portable review. The report includes orders, net sales, gross profit and gross margin cards, monthly trends and category and region slicers. Repeat the SQL build to generate a fresh fixture independently.
 
-A temporary Power BI tabular model refreshed and ran [verify.dax](powerbi/verify.dax). All measures matched SQL Server: 2,401 orders, 14,427 units, 853,277.00 net sales, 658,523.00 gross profit and 77.1758% gross margin. The visual definitions passed Microsoft schema validation. Standard Desktop canvas rendering remains pending.
+Standard Power BI Desktop refreshed the native report and ran [verify.dax](powerbi/verify.dax). The results matched SQL Server for 2,401 orders, 14,427 units, 853,277.00 net sales, 658,523.00 gross profit and 77.1758% gross margin. The four KPI cards displayed the corresponding rounded values, and the canvas rendered the monthly trend and regional chart. The visual definitions passed Microsoft schema validation.
