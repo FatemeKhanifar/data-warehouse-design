@@ -39,3 +39,5 @@ This is a new portfolio implementation begun on 12 December 2026 with AI assista
 Open [RetailWarehouse.pbip](powerbi/RetailWarehouse.pbip) in standard Power BI Desktop and refresh. The model embeds an extract of the verified synthetic order-line fact view for portable review. The report includes orders, net sales, gross profit and gross margin cards, monthly trends and category and region slicers. Repeat the SQL build to generate a fresh fixture independently.
 
 Standard Power BI Desktop refreshed the native report and ran [verify.dax](powerbi/verify.dax). The results matched SQL Server for 2,401 orders, 14,427 units, 853,277.00 net sales, 658,523.00 gross profit and 77.1758% gross margin. The four KPI cards displayed the corresponding rounded values, and the canvas rendered the monthly trend and regional chart. The visual definitions passed Microsoft schema validation.
+
+View the [Retail performance screenshot](docs/screenshots/retail-performance.png) captured in Desktop. January 2026 contains the single incremental test order line and is a partial fixture month.
