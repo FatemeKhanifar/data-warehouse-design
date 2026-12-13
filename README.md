@@ -30,9 +30,7 @@ SQL Server 2025 Express and the SQL Server Import and Export Wizard executable w
 
 ## Development history
 
-This is a new portfolio implementation begun on 12 December 2026 with AI assistance. It uses a deterministic synthetic fixture and carries no imported revision history from the earlier project.
-
-[Persian interview guide](docs/INTERVIEW_GUIDE_FA.md)
+This implementation began on 12 December 2026 with AI assistance and uses a deterministic synthetic fixture.
 
 ## Power BI report
 
